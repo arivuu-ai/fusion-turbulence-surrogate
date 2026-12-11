@@ -1,0 +1,172 @@
+Contents:
+---------
+/FSA_grad_xs
+/QUASR_IDs
+/equilibrium_class
+/equilibrium_class_descriptions
+/equilibrium_files
+/fixed_gradient_simulations/Q_avgs
+/fixed_gradient_simulations/Q_avgs_divided_by_FSA_grad_x
+/fixed_gradient_simulations/Q_avgs_vs_z
+/fixed_gradient_simulations/Q_stds
+/fixed_gradient_simulations/Q_stds_divided_by_FSA_grad_x
+/fixed_gradient_simulations/a_over_LT
+/fixed_gradient_simulations/a_over_Ln
+/fixed_gradient_simulations/zonal_phi2_amplitudes
+/n_scalar_features
+/n_tubes
+/n_z
+/n_z_functions
+/raw_feature_tensor
+/scalar_feature_matrix
+/scalar_features
+/scalar_features_long
+/tube_files
+/varied_gradient_simulations/Q_avgs
+/varied_gradient_simulations/Q_avgs_divided_by_FSA_grad_x
+/varied_gradient_simulations/Q_avgs_vs_z
+/varied_gradient_simulations/Q_stds
+/varied_gradient_simulations/Q_stds_divided_by_FSA_grad_x
+/varied_gradient_simulations/a_over_LT
+/varied_gradient_simulations/a_over_Ln
+/varied_gradient_simulations/zonal_phi2_amplitudes
+/z
+/z_functions_GX
+/z_functions_pretty
+
+Descriptions:
+---------------
+
+/FSA_grad_xs: Array of shape (100705,)
+Dimensions: n_tubes
+The flux surface average <|∇x|> = (∫ dz |∇x| / B) / (∫ dz / B)
+
+/QUASR_IDs: Array of shape (100705,)
+Dimensions: n_tubes
+ID from the QUASR database, if this flux tube came from a QUASR configuration, else -1.
+
+/equilibrium_class: Array of shape (100705,)
+Dimensions: n_tubes
+Which group of MHD equilibria each flux tube was derived from.
+
+/equilibrium_class_descriptions: Array of shape (5,)
+Dimensions: 
+Values: ['Random boundary Fourier modes', 'Rotating ellipses, centered on a circle', 'Rotating ellipses, centered on a curve with torsion', 'QUASR configurations, vacuum fields', 'QUASR configurations with added pressure']
+Meanings for each value of equilibrium_class
+
+/equilibrium_files: Array of shape (100705,)
+Dimensions: n_tubes
+Names of the desc hdf5 equilibrium file used
+
+/fixed_gradient_simulations/Q_avgs: Array of shape (100705,)
+Dimensions: n_tubes
+The heat fluxes, using gyro-Bohm normalization. A factor of <|∇x|> has been multiplied by the raw GX heat flux since GX divides by <|∇x|>. Only times > 150 have been included in the average.
+
+/fixed_gradient_simulations/Q_avgs_divided_by_FSA_grad_x: Array of shape (100705,)
+Dimensions: n_tubes
+The heat fluxes, using gyro-Bohm normalization, divided by the flux surface average <|∇x|>, as returned directly by GX. Only times > 150 have been included in the average.
+
+/fixed_gradient_simulations/Q_avgs_vs_z: Array of shape (100705, 96)
+Dimensions: n_tubes, n_z
+The contribution to the heat flux from each grid point in the parallel coordinate z, using gyro-Bohm normalization. A factor of <|∇x|> has been multiplied by the raw GX heat flux since GX divides by <|∇x|>. Only times > 150 have been included in the average. The sum of this array over z gives Q_avgs.
+
+/fixed_gradient_simulations/Q_stds: Array of shape (100705,)
+Dimensions: n_tubes
+Standard deviation over time of the heat fluxes, using gyro-Bohm normalization. A factor of <|∇x|> has been multiplied by the raw GX heat flux since GX divides by <|∇x|>. Only times > 150 have been included in the standard deviation.
+
+/fixed_gradient_simulations/Q_stds_divided_by_FSA_grad_x: Array of shape (100705,)
+Dimensions: n_tubes
+Standard deviation over time of the heat fluxes, using gyro-Bohm normalization, divided by the flux surface average <|∇x|>, as returned directly by GX. Only times > 150 have been included in the standard deviation.
+
+/fixed_gradient_simulations/a_over_LT: Array of shape (100705,)
+Dimensions: n_tubes
+Normalized ion temperature gradient a / L_T, called tprim in GX
+
+/fixed_gradient_simulations/a_over_Ln: Array of shape (100705,)
+Dimensions: n_tubes
+Normalized density gradient a / L_n, called fprim in GX
+
+/fixed_gradient_simulations/zonal_phi2_amplitudes: Array of shape (100705,)
+Dimensions: n_tubes
+The zonal flow magnitude, i.e. the time-average of the ky=0 contribution to the squared electrostatic potential. Specifically, this value is <<phi^2_ky0>_z >_t, where phi^2_ky0 is the ky=0 contribution to the squared electrostatic potential, averaged over x and y, < f >_t = exp(mean(ln(f))) is a logarithmic time-average over times > 150, and < f >_z = (\int dz f / B) / (\int dz / B) is an average over the flux tube volume, approximating a flux surface average.
+
+/n_scalar_features: value = 7
+Number of additional scalar features recorded for each flux tube
+
+/n_tubes: value = 100705
+Number of flux tubes
+
+/n_z: value = 96
+Number of grid points along the magnetic field
+
+/n_z_functions: value = 7
+Number of functions of z that are inputs to the gyrokinetic equation
+
+/raw_feature_tensor: Array of shape (100705, 96, 7)
+Dimensions: n_tubes, n_z, n_z_functions
+z-dependent geometric inputs to the gyrokinetic equation for each flux tube
+
+/scalar_feature_matrix: Array of shape (100705, 7)
+Dimensions: n_tubes, n_scalar_features
+Additional scalar features recorded for each flux tube
+
+/scalar_features: Array of shape (7,)
+Dimensions: n_scalar_features
+Values: ['nfp', 'iota', 'shat', 'd_pressure_d_s', 'aspect', 'rho', 'aspect/rho']
+Names of additional scalar features recorded for each flux tube
+
+/scalar_features_long: Array of shape (7,)
+Dimensions: n_scalar_features
+Values: ['Number of field periods', 'Rotational transform iota', 'Global magnetic shear, (x / q) * (d q / d x) where q = 1 / iota is the safety factor', 'd pressure / d s', 'Aspect ratio', 'Effective minor radius rho = sqrt(s)', '(Aspect ratio) / (effective minor radius rho)']
+Long names of additional scalar features recorded for each flux tube
+
+/tube_files: Array of shape (100705,)
+Dimensions: n_tubes
+Names of the flux tube geometry files used
+
+/varied_gradient_simulations/Q_avgs: Array of shape (100705,)
+Dimensions: n_tubes
+The heat fluxes, using gyro-Bohm normalization. A factor of <|∇x|> has been multiplied by the raw GX heat flux since GX divides by <|∇x|>. Only times > 150 have been included in the average.
+
+/varied_gradient_simulations/Q_avgs_divided_by_FSA_grad_x: Array of shape (100705,)
+Dimensions: n_tubes
+The heat fluxes, using gyro-Bohm normalization, divided by the flux surface average <|∇x|>, as returned directly by GX. Only times > 150 have been included in the average.
+
+/varied_gradient_simulations/Q_avgs_vs_z: Array of shape (100705, 96)
+Dimensions: n_tubes, n_z
+The contribution to the heat flux from each grid point in the parallel coordinate z, using gyro-Bohm normalization. A factor of <|∇x|> has been multiplied by the raw GX heat flux since GX divides by <|∇x|>. Only times > 150 have been included in the average. The sum of this array over z gives Q_avgs.
+
+/varied_gradient_simulations/Q_stds: Array of shape (100705,)
+Dimensions: n_tubes
+Standard deviation over time of the heat fluxes, using gyro-Bohm normalization. A factor of <|∇x|> has been multiplied by the raw GX heat flux since GX divides by <|∇x|>. Only times > 150 have been included in the standard deviation.
+
+/varied_gradient_simulations/Q_stds_divided_by_FSA_grad_x: Array of shape (100705,)
+Dimensions: n_tubes
+Standard deviation over time of the heat fluxes, using gyro-Bohm normalization, divided by the flux surface average <|∇x|>, as returned directly by GX. Only times > 150 have been included in the standard deviation.
+
+/varied_gradient_simulations/a_over_LT: Array of shape (100705,)
+Dimensions: n_tubes
+Normalized ion temperature gradient a / L_T, called tprim in GX
+
+/varied_gradient_simulations/a_over_Ln: Array of shape (100705,)
+Dimensions: n_tubes
+Normalized density gradient a / L_n, called fprim in GX
+
+/varied_gradient_simulations/zonal_phi2_amplitudes: Array of shape (100705,)
+Dimensions: n_tubes
+The zonal flow magnitude, i.e. the time-average of the ky=0 contribution to the squared electrostatic potential. Specifically, this value is <<phi^2_ky0>_z >_t, where phi^2_ky0 is the ky=0 contribution to the squared electrostatic potential, averaged over x and y, < f >_t = exp(mean(ln(f))) is a logarithmic time-average over times > 150, and < f >_z = (\int dz f / B) / (\int dz / B) is an average over the flux tube volume, approximating a flux surface average.
+
+/z: Array of shape (96,)
+Dimensions: n_z
+Grid points along the magnetic field
+
+/z_functions_GX: Array of shape (7,)
+Dimensions: n_z_functions
+Values: ['bmag', 'gbdrift', 'cvdrift', 'gbdrift0_over_shat', 'gds2', 'gds21_over_shat', 'gds22_over_shat_squared']
+Names of the functions of z that are inputs to the gyrokinetic equation, in terms of GX variable names
+
+/z_functions_pretty: Array of shape (7,)
+Dimensions: n_z_functions
+Values: ['B', '2B⁻³𝗕×∇B⋅∇y', '2B⁻²𝗕×κ⋅∇y', '2B⁻³𝗕×∇B⋅∇x', '|∇y|²', '∇x⋅∇y', '|∇x|²']
+Names of the functions of z that are inputs to the gyrokinetic equation, using unicode symbols
+

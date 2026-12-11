@@ -1,0 +1,17 @@
+ep   0  val acc 0.9474 auroc 0.9921 r2 0.9058  5s
+ep   1  val acc 0.9306 auroc 0.9941 r2 0.9025  9s
+ep   2  val acc 0.9655 auroc 0.9959 r2 0.9084  13s
+ep   3  val acc 0.9585 auroc 0.9963 r2 0.9318  17s
+ep   4  val acc 0.9665 auroc 0.9962 r2 0.9413  21s
+ep   5  val acc 0.9650 auroc 0.9974 r2 0.9034  25s
+ep   6  val acc 0.9709 auroc 0.9975 r2 0.9466  28s
+ep   7  val acc 0.9752 auroc 0.9979 r2 0.9651  32s
+ep   8  val acc 0.9713 auroc 0.9977 r2 0.9628  36s
+ep   9  val acc 0.9658 auroc 0.9982 r2 0.9642  40s
+ep  10  val acc 0.9712 auroc 0.9977 r2 0.9705  44s
+ep  11  val acc 0.9736 auroc 0.9983 r2 0.9593  48s
+ep  12  val acc 0.9762 auroc 0.9981 r2 0.9718  52s
+ep  13  val acc 0.9756 auroc 0.9983 r2 0.9702  55s
+ep  14  val acc 0.9764 auroc 0.9981 r2 0.9662  59s
+ep  15  val acc 0.9790 auroc 0.9983 r2 0.9711  63s
+ep  16  val acc 0.9762 auroc 0.9983 r2 0.9741  67s
