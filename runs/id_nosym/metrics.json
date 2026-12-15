@@ -1,0 +1,33 @@
+{
+  "args": {
+    "split": "id",
+    "name": "id_nosym",
+    "epochs": 40,
+    "bs": 512,
+    "lr": 0.002,
+    "no_sym": true,
+    "head": "profile",
+    "profile_weight": 0.3,
+    "seed": 0
+  },
+  "params": 883811,
+  "val": {
+    "n": 9819,
+    "acc": 0.9810571341277116,
+    "auroc": 0.9987237104992215,
+    "missed_unstable": 0.015142337976983646,
+    "r2_lnQ": 0.9829471548684235,
+    "rmse_lnQ": 0.23166432976722717
+  },
+  "test": {
+    "n": 10118,
+    "acc": 0.9819134216248271,
+    "auroc": 0.9986795337056131,
+    "missed_unstable": 0.012525788387857353,
+    "r2_lnQ": 0.9836245779054625,
+    "rmse_lnQ": 0.2280733734369278
+  },
+  "parity_gap_lnQ": 0.01693609543144703,
+  "latency_ms_single": 1.276613473892212,
+  "latency_us_per_tube_batched": 11.467025615274906
+}

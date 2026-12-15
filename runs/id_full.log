@@ -1,0 +1,73 @@
+ep   0  val acc 0.9504 auroc 0.9913 r2 0.9183  5s
+ep   1  val acc 0.9458 auroc 0.9955 r2 0.9319  9s
+ep   2  val acc 0.9656 auroc 0.9960 r2 0.9378  14s
+ep   3  val acc 0.9477 auroc 0.9963 r2 0.8522  18s
+ep   4  val acc 0.9709 auroc 0.9969 r2 0.9606  23s
+ep   5  val acc 0.9687 auroc 0.9971 r2 0.9591  27s
+ep   6  val acc 0.9688 auroc 0.9978 r2 0.9667  32s
+ep   7  val acc 0.9710 auroc 0.9973 r2 0.9664  37s
+ep   8  val acc 0.9761 auroc 0.9982 r2 0.9705  41s
+ep   9  val acc 0.9780 auroc 0.9983 r2 0.9697  46s
+ep  10  val acc 0.9785 auroc 0.9983 r2 0.9741  50s
+ep  11  val acc 0.9786 auroc 0.9983 r2 0.9747  55s
+ep  12  val acc 0.9770 auroc 0.9980 r2 0.9690  59s
+ep  13  val acc 0.9792 auroc 0.9984 r2 0.9742  64s
+ep  14  val acc 0.9784 auroc 0.9983 r2 0.9745  69s
+ep  15  val acc 0.9781 auroc 0.9982 r2 0.9748  73s
+ep  16  val acc 0.9784 auroc 0.9983 r2 0.9779  78s
+ep  17  val acc 0.9759 auroc 0.9981 r2 0.9742  82s
+ep  18  val acc 0.9752 auroc 0.9979 r2 0.9744  87s
+ep  19  val acc 0.9774 auroc 0.9983 r2 0.9788  91s
+ep  20  val acc 0.9781 auroc 0.9983 r2 0.9801  96s
+ep  21  val acc 0.9771 auroc 0.9981 r2 0.9797  100s
+ep  22  val acc 0.9766 auroc 0.9981 r2 0.9793  105s
+ep  23  val acc 0.9790 auroc 0.9982 r2 0.9802  109s
+ep  24  val acc 0.9787 auroc 0.9983 r2 0.9812  114s
+ep  25  val acc 0.9799 auroc 0.9984 r2 0.9806  118s
+ep  26  val acc 0.9790 auroc 0.9983 r2 0.9817  123s
+ep  27  val acc 0.9782 auroc 0.9984 r2 0.9816  127s
+ep  28  val acc 0.9798 auroc 0.9985 r2 0.9821  132s
+ep  29  val acc 0.9799 auroc 0.9985 r2 0.9823  136s
+ep  30  val acc 0.9801 auroc 0.9985 r2 0.9825  141s
+ep  31  val acc 0.9798 auroc 0.9985 r2 0.9826  145s
+ep  32  val acc 0.9808 auroc 0.9985 r2 0.9826  150s
+ep  33  val acc 0.9802 auroc 0.9985 r2 0.9825  154s
+ep  34  val acc 0.9806 auroc 0.9985 r2 0.9825  159s
+ep  35  val acc 0.9806 auroc 0.9985 r2 0.9827  163s
+ep  36  val acc 0.9806 auroc 0.9985 r2 0.9826  168s
+ep  37  val acc 0.9806 auroc 0.9985 r2 0.9827  172s
+ep  38  val acc 0.9805 auroc 0.9985 r2 0.9827  177s
+ep  39  val acc 0.9806 auroc 0.9985 r2 0.9827  182s
+{
+  "args": {
+    "split": "id",
+    "name": "id_full",
+    "epochs": 40,
+    "bs": 512,
+    "lr": 0.002,
+    "no_sym": false,
+    "head": "profile",
+    "profile_weight": 0.3,
+    "seed": 0
+  },
+  "params": 883811,
+  "val": {
+    "n": 9819,
+    "acc": 0.9805479173031877,
+    "auroc": 0.9985243403074436,
+    "missed_unstable": 0.015293761356753482,
+    "r2_lnQ": 0.9827168686186927,
+    "rmse_lnQ": 0.2332233041524887
+  },
+  "test": {
+    "n": 10118,
+    "acc": 0.9819134216248271,
+    "auroc": 0.9987438388264236,
+    "missed_unstable": 0.01282051282051282,
+    "r2_lnQ": 0.983218171661344,
+    "rmse_lnQ": 0.23088619112968445
+  },
+  "parity_gap_lnQ": 1.4289980754256248e-08,
+  "latency_ms_single": 2.6412904262542725,
+  "latency_us_per_tube_batched": 24.986686185002327
+}

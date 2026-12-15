@@ -1,0 +1,33 @@
+{
+  "args": {
+    "split": "id",
+    "name": "id_full",
+    "epochs": 40,
+    "bs": 512,
+    "lr": 0.002,
+    "no_sym": false,
+    "head": "profile",
+    "profile_weight": 0.3,
+    "seed": 0
+  },
+  "params": 883811,
+  "val": {
+    "n": 9819,
+    "acc": 0.9805479173031877,
+    "auroc": 0.9985243403074436,
+    "missed_unstable": 0.015293761356753482,
+    "r2_lnQ": 0.9827168686186927,
+    "rmse_lnQ": 0.2332233041524887
+  },
+  "test": {
+    "n": 10118,
+    "acc": 0.9819134216248271,
+    "auroc": 0.9987438388264236,
+    "missed_unstable": 0.01282051282051282,
+    "r2_lnQ": 0.983218171661344,
+    "rmse_lnQ": 0.23088619112968445
+  },
+  "parity_gap_lnQ": 1.4289980754256248e-08,
+  "latency_ms_single": 2.6412904262542725,
+  "latency_us_per_tube_batched": 24.986686185002327
+}

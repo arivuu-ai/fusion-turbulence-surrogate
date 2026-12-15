@@ -1,17 +1,89 @@
-ep   0  val acc 0.9474 auroc 0.9921 r2 0.9058  5s
-ep   1  val acc 0.9306 auroc 0.9941 r2 0.9025  9s
-ep   2  val acc 0.9655 auroc 0.9959 r2 0.9084  13s
-ep   3  val acc 0.9585 auroc 0.9963 r2 0.9318  17s
-ep   4  val acc 0.9665 auroc 0.9962 r2 0.9413  21s
-ep   5  val acc 0.9650 auroc 0.9974 r2 0.9034  25s
-ep   6  val acc 0.9709 auroc 0.9975 r2 0.9466  28s
-ep   7  val acc 0.9752 auroc 0.9979 r2 0.9651  32s
-ep   8  val acc 0.9713 auroc 0.9977 r2 0.9628  36s
-ep   9  val acc 0.9658 auroc 0.9982 r2 0.9642  40s
-ep  10  val acc 0.9712 auroc 0.9977 r2 0.9705  44s
-ep  11  val acc 0.9736 auroc 0.9983 r2 0.9593  48s
-ep  12  val acc 0.9762 auroc 0.9981 r2 0.9718  52s
-ep  13  val acc 0.9756 auroc 0.9983 r2 0.9702  55s
-ep  14  val acc 0.9764 auroc 0.9981 r2 0.9662  59s
-ep  15  val acc 0.9790 auroc 0.9983 r2 0.9711  63s
-ep  16  val acc 0.9762 auroc 0.9983 r2 0.9741  67s
+ep   0  val acc 0.9481 auroc 0.9920 r2 0.9060  5s
+ep   1  val acc 0.8910 auroc 0.9944 r2 0.8316  9s
+ep   2  val acc 0.9551 auroc 0.9958 r2 0.8792  13s
+ep   3  val acc 0.9603 auroc 0.9952 r2 0.9462  16s
+ep   4  val acc 0.9682 auroc 0.9964 r2 0.9216  20s
+ep   5  val acc 0.9722 auroc 0.9976 r2 0.9545  24s
+ep   6  val acc 0.9755 auroc 0.9979 r2 0.9511  28s
+ep   7  val acc 0.9753 auroc 0.9979 r2 0.9590  32s
+ep   8  val acc 0.9667 auroc 0.9970 r2 0.9562  36s
+ep   9  val acc 0.9675 auroc 0.9983 r2 0.9563  40s
+ep  10  val acc 0.9744 auroc 0.9980 r2 0.9659  44s
+ep  11  val acc 0.9769 auroc 0.9982 r2 0.9723  48s
+ep  12  val acc 0.9761 auroc 0.9981 r2 0.9666  51s
+ep  13  val acc 0.9764 auroc 0.9979 r2 0.9721  55s
+ep  14  val acc 0.9764 auroc 0.9982 r2 0.9675  59s
+ep  15  val acc 0.9782 auroc 0.9984 r2 0.9746  63s
+ep  16  val acc 0.9777 auroc 0.9983 r2 0.9730  67s
+ep  17  val acc 0.9766 auroc 0.9981 r2 0.9721  70s
+ep  18  val acc 0.9791 auroc 0.9983 r2 0.9761  74s
+ep  19  val acc 0.9774 auroc 0.9982 r2 0.9762  78s
+ep  20  val acc 0.9789 auroc 0.9984 r2 0.9773  82s
+ep  21  val acc 0.9793 auroc 0.9982 r2 0.9789  86s
+ep  22  val acc 0.9755 auroc 0.9983 r2 0.9782  89s
+ep  23  val acc 0.9802 auroc 0.9984 r2 0.9790  93s
+ep  24  val acc 0.9806 auroc 0.9985 r2 0.9801  97s
+ep  25  val acc 0.9806 auroc 0.9985 r2 0.9806  101s
+ep  26  val acc 0.9804 auroc 0.9985 r2 0.9794  104s
+ep  27  val acc 0.9809 auroc 0.9986 r2 0.9811  108s
+ep  28  val acc 0.9820 auroc 0.9986 r2 0.9801  112s
+ep  29  val acc 0.9812 auroc 0.9986 r2 0.9815  116s
+ep  30  val acc 0.9824 auroc 0.9986 r2 0.9815  120s
+ep  31  val acc 0.9820 auroc 0.9986 r2 0.9817  124s
+ep  32  val acc 0.9820 auroc 0.9986 r2 0.9818  128s
+ep  33  val acc 0.9821 auroc 0.9986 r2 0.9817  131s
+ep  34  val acc 0.9823 auroc 0.9986 r2 0.9815  135s
+ep  35  val acc 0.9821 auroc 0.9986 r2 0.9816  139s
+ep  36  val acc 0.9821 auroc 0.9986 r2 0.9817  143s
+ep  37  val acc 0.9823 auroc 0.9986 r2 0.9816  147s
+ep  38  val acc 0.9825 auroc 0.9986 r2 0.9817  151s
+ep  39  val acc 0.9824 auroc 0.9986 r2 0.9817  155s
+{
+  "args": {
+    "split": "ood",
+    "name": "ood_full",
+    "epochs": 40,
+    "bs": 512,
+    "lr": 0.002,
+    "no_sym": false,
+    "head": "profile",
+    "profile_weight": 0.3,
+    "seed": 0
+  },
+  "params": 883811,
+  "val": {
+    "n": 7663,
+    "acc": 0.9819913871851755,
+    "auroc": 0.9986078689256911,
+    "missed_unstable": 0.011918951132300357,
+    "r2_lnQ": 0.9817991745774098,
+    "rmse_lnQ": 0.23901814222335815
+  },
+  "test": {
+    "n": 24044,
+    "acc": 0.9550823490267842,
+    "auroc": 0.993625056403258,
+    "missed_unstable": 0.04923095195676703,
+    "r2_lnQ": 0.947620835051732,
+    "rmse_lnQ": 0.4013936519622803
+  },
+  "test_class3": {
+    "n": 8235,
+    "acc": 0.9595628415300547,
+    "auroc": 0.9944143638973301,
+    "missed_unstable": 0.044213041993854556,
+    "r2_lnQ": 0.9537590962221004,
+    "rmse_lnQ": 0.3630501329898834
+  },
+  "test_class4": {
+    "n": 15809,
+    "acc": 0.9527484344360807,
+    "auroc": 0.9932075377316261,
+    "missed_unstable": 0.05190784081595483,
+    "r2_lnQ": 0.944569458116751,
+    "rmse_lnQ": 0.42042097449302673
+  },
+  "parity_gap_lnQ": 1.2601958587765694e-08,
+  "latency_ms_single": 2.560471296310425,
+  "latency_us_per_tube_batched": 24.276028852909803
+}
