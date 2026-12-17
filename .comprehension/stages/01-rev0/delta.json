@@ -1,0 +1,105 @@
+{
+  "first_stage": true,
+  "added": [
+    "baseline",
+    "fts",
+    "fts.data",
+    "fts.data:fit_scaler",
+    "fts.data:load",
+    "fts.data:splits",
+    "fts.data:transform",
+    "fts.model",
+    "fts.model:Block.__init__",
+    "fts.model:Block.forward",
+    "fts.model:Core.__init__",
+    "fts.model:Core.forward",
+    "fts.model:Surrogate.__init__",
+    "fts.model:Surrogate.forward",
+    "fts.model:parity",
+    "gyrokinetics_machine_learning_demo",
+    "train",
+    "train:evaluate",
+    "train:loss_fn"
+  ],
+  "removed": [],
+  "changed": [],
+  "edges_added": [
+    [
+      "baseline",
+      "fts.data:load"
+    ],
+    [
+      "baseline",
+      "fts.data:splits"
+    ],
+    [
+      "fts.model:Core.__init__",
+      "fts.model:Block.__init__"
+    ],
+    [
+      "fts.model:Surrogate.__init__",
+      "fts.model:Core.__init__"
+    ],
+    [
+      "fts.model:Surrogate.forward",
+      "fts.model:parity"
+    ],
+    [
+      "train",
+      "fts.data:fit_scaler"
+    ],
+    [
+      "train",
+      "fts.data:load"
+    ],
+    [
+      "train",
+      "fts.data:splits"
+    ],
+    [
+      "train",
+      "fts.data:transform"
+    ],
+    [
+      "train",
+      "fts.model:Surrogate.__init__"
+    ],
+    [
+      "train",
+      "fts.model:parity"
+    ],
+    [
+      "train",
+      "train:evaluate"
+    ],
+    [
+      "train",
+      "train:loss_fn"
+    ]
+  ],
+  "edges_removed": [],
+  "deps_added": [
+    "h5py",
+    "numpy",
+    "scipy",
+    "sklearn",
+    "torch",
+    "xgboost"
+  ],
+  "deps_removed": [],
+  "complexity_jumps": [],
+  "signals_added": [
+    {
+      "node": "baseline",
+      "signals": [
+        "io"
+      ]
+    },
+    {
+      "node": "train",
+      "signals": [
+        "io"
+      ]
+    }
+  ]
+}

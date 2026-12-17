@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion-Turbulence-Surrogate — rev0</title>
+<style>
+  :root {
+    --surface: #ffffff; --surface-2: #f6f6f6; --ink: #0b0b0b; --ink-2: #5a5a5a;
+    --hair: #e7e7e7; --axis: #c2c2c2; --accent: #2a6fdb;
+    --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --surface: #191919; --surface-2: #232323; --ink: #f2f2f2; --ink-2: #a8a8a8;
+            --hair: #303030; --axis: #474747; --accent: #7fb0ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--surface); color: var(--ink); }
+  header { padding: 16px 20px 12px; border-bottom: 1px solid var(--hair); }
+  h1 { font-size: 17px; margin: 0 0 10px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  .tile b { font-size: 20px; font-weight: 600; display: block; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--ink-2); font-size: 12px; }
+  .controls { margin-top: 12px; }
+  button { font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--hair);
+           border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  button[aria-pressed="true"] { border-color: var(--ink-2); font-weight: 600; }
+  .legend { color: var(--ink-2); font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px;
+              vertical-align: -1px; }
+  main { display: flex; align-items: flex-start; }
+  #map { flex: 1; overflow: auto; padding: 12px 8px; min-width: 0; }
+  aside { width: 380px; flex: none; border-left: 1px solid var(--hair); padding: 16px 18px;
+          position: sticky; top: 0; max-height: 100vh; overflow: auto; }
+  aside h2 { font-size: 14px; margin: 0 0 2px; word-break: break-all; }
+  aside h3 { font-size: 12px; margin: 16px 0 4px; color: var(--ink-2); font-weight: 600;
+             text-transform: uppercase; letter-spacing: .04em; }
+  aside p { margin: 4px 0; }
+  .muted { color: var(--ink-2); }
+  .chip { display: inline-block; border: 1px solid var(--hair); border-radius: 10px; padding: 0 8px;
+          font-size: 12px; margin: 2px 4px 2px 0; }
+  .link { color: var(--accent); cursor: pointer; word-break: break-all; display: block; }
+  pre { background: var(--surface-2); padding: 8px; border-radius: 6px; overflow: auto; font-size: 12px;
+        margin: 4px 0 8px; }
+  svg text { font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  svg text.mark { fill: var(--ink-2); font-size: 11px; }
+  .tree { fill: none; stroke: var(--axis); stroke-width: 1; }
+  .call { fill: none; stroke: var(--accent); stroke-width: 2; opacity: .8; }
+  .call.in { stroke-dasharray: 5 4; }
+  .node { cursor: pointer; }
+  .node circle.hit { fill: transparent; stroke: none; }
+  .node circle.dot { stroke: var(--surface); stroke-width: 2; }
+  .node.untracked circle.dot { fill: var(--surface); stroke: var(--axis); stroke-width: 1.5; }
+  .node.sel circle.dot { stroke: var(--ink); stroke-width: 2; }
+  @media (max-width: 860px) { main { display: block; } aside { width: auto; position: static; border-left: 0;
+    border-top: 1px solid var(--hair); max-height: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="row" id="tiles"></div>
+  <div class="row controls">
+    <span>
+      <button id="lvl0" aria-pressed="false">Modules</button>
+      <button id="lvl1" aria-pressed="true">Functions</button>
+    </span>
+    <span class="legend">
+      <span><i style="background:var(--good)"></i>● owned</span>
+      <span><i style="background:var(--warning)"></i>◐ partial or stale</span>
+      <span><i style="background:var(--critical)"></i>○ unowned</span>
+      <span><i style="border:1.5px solid var(--axis)"></i>not gated</span>
+      <span>━ calls &nbsp; ┅ called by (shown for the selected node)</span>
+    </span>
+  </div>
+</header>
+<main>
+  <div id="map"></div>
+  <aside id="panel"><p class="muted">Select a node to see what it does, what it touches, and how well it has been predicted.</p></aside>
+</main>
+<script>
+const DATA = {"title": "Fusion-Turbulence-Surrogate \u2014 rev0", "nodes": {"baseline": {"kind": "module", "module": "baseline", "file": "baseline.py", "line": 1, "hash": "ecee6aff7faf", "complexity": 2, "signals": ["io"], "doc": "Baselines on the same splits: gradient-boosted trees on (a/LT, a/Ln, paper's hand-built feature).", "unresolved": 8, "state": "untracked", "fan_in": 0, "risk": 0, "tested": 0, "probes": [], "gaps": []}, "gyrokinetics_machine_learning_demo": {"kind": "module", "module": "gyrokinetics_machine_learning_demo", "file": "data/raw/gyrokinetics_machine_learning_demo.py", "line": 1, "hash": "e034d655c590", "complexity": 5, "signals": [], "doc": "This file shows how to do some basic regression and classification tasks", "unresolved": 0, "state": "untracked", "fan_in": 0, "risk": 0, "tested": 0, "probes": [], "gaps": []}, "fts": {"kind": "module", "module": "fts", "file": "fts/__init__.py", "line": 1, "hash": "aefc85269641", "complexity": 1, "signals": [], "doc": "", "unresolved": 0, "state": "untracked", "fan_in": 0, "risk": 0, "tested": 0, "probes": [], "gaps": []}, "fts.data": {"kind": "module", "module": "fts.data", "file": "fts/data.py", "line": 1, "hash": "baf0a4a10952", "complexity": 1, "signals": [], "doc": "Loading, preprocessing and splitting of the Landreman et al. (2025) GX flux-tube dataset.", "unresolved": 1, "state": "untracked", "fan_in": 0, "risk": 0, "tested": 0, "probes": [], "gaps": []}, "fts.data:load": {"kind": "function", "module": "fts.data", "file": "fts/data.py", "line": 16, "hash": "48b7b033e8b3", "complexity": 1, "signals": [], "doc": "", "unresolved": 6, "state": "untracked", "fan_in": 2, "risk": 5, "tested": 0, "probes": [], "gaps": []}, "fts.data:transform": {"kind": "function", "module": "fts.data", "file": "fts/data.py", "line": 31, "hash": "2a5a7dbddb30", "complexity": 1, "signals": [], "doc": "log for positive channels, asinh (odd, so parity-compatible) for signed ones.", "unresolved": 0, "state": "untracked", "fan_in": 1, "risk": 3, "tested": 0, "probes": [], "gaps": []}, "fts.data:fit_scaler": {"kind": "function", "module": "fts.data", "file": "fts/data.py", "line": 38, "hash": "345bd0b0b4b6", "complexity": 1, "signals": [], "doc": "", "unresolved": 2, "state": "untracked", "fan_in": 1, "risk": 3, "tested": 0, "probes": [], "gaps": []}, "fts.data:splits": {"kind": "function", "module": "fts.data", "file": "fts/data.py", "line": 45, "hash": "8bf67ed2f0ca", "complexity": 4, "signals": [], "doc": "Splits grouped by equilibrium, so flux tubes of one device never straddle train/test.", "unresolved": 1, "state": "untracked", "fan_in": 2, "risk": 8, "tested": 0, "probes": [], "gaps": []}, "fts.model": {"kind": "module", "module": "fts.model", "file": "fts/model.py", "line": 1, "hash": "51f649616ceb", "complexity": 1, "signals": [], "doc": "Compact 1-D convolutional operator: geometry functions of z -> heat-flux density q(z).", "unresolved": 0, "state": "untracked", "fan_in": 0, "risk": 0, "tested": 0, "probes": [], "gaps": []}, "fts.model:parity": {"kind": "function", "module": "fts.model", "file": "fts/model.py", "line": 16, "hash": "cfd2a1e4c3ec", "complexity": 1, "signals": [], "doc": "", "unresolved": 2, "state": "untracked", "fan_in": 2, "risk": 5, "tested": 0, "probes": [], "gaps": []}, "fts.model:Block.__init__": {"kind": "method", "module": "fts.model", "file": "fts/model.py", "line": 23, "hash": "c8bb0ceaa454", "complexity": 1, "signals": [], "doc": "", "unresolved": 1, "state": "untracked", "fan_in": 1, "risk": 3, "tested": 0, "probes": [], "gaps": []}, "fts.model:Block.forward": {"kind": "method", "module": "fts.model", "file": "fts/model.py", "line": 30, "hash": "7520ce27d761", "complexity": 1, "signals": [], "doc": "", "unresolved": 7, "state": "untracked", "fan_in": 0, "risk": 1, "tested": 0, "probes": [], "gaps": []}, "fts.model:Core.__init__": {"kind": "method", "module": "fts.model", "file": "fts/model.py", "line": 39, "hash": "8fe513cce749", "complexity": 2, "signals": [], "doc": "", "unresolved": 1, "state": "untracked", "fan_in": 1, "risk": 4, "tested": 0, "probes": [], "gaps": []}, "fts.model:Core.forward": {"kind": "method", "module": "fts.model", "file": "fts/model.py", "line": 47, "hash": "d0665d61edfe", "complexity": 2, "signals": [], "doc": "", "unresolved": 7, "state": "untracked", "fan_in": 0, "risk": 2, "tested": 0, "probes": [], "gaps": []}, "fts.model:Surrogate.__init__": {"kind": "method", "module": "fts.model", "file": "fts/model.py", "line": 60, "hash": "bc975e904ccc", "complexity": 1, "signals": [], "doc": "", "unresolved": 1, "state": "untracked", "fan_in": 1, "risk": 3, "tested": 0, "probes": [], "gaps": []}, "fts.model:Surrogate.forward": {"kind": "method", "module": "fts.model", "file": "fts/model.py", "line": 64, "hash": "c59b237fb77e", "complexity": 3, "signals": [], "doc": "", "unresolved": 4, "state": "untracked", "fan_in": 0, "risk": 3, "tested": 0, "probes": [], "gaps": []}, "train": {"kind": "module", "module": "train", "file": "train.py", "line": 1, "hash": "a1fb6bed52d3", "complexity": 16, "signals": ["io"], "doc": "Train the flux-tube heat-flux surrogate.  Example: python train.py --split ood --name ood_full", "unresolved": 36, "state": "untracked", "fan_in": 0, "risk": 0, "tested": 0, "probes": [], "gaps": []}, "train:loss_fn": {"kind": "function", "module": "train", "file": "train.py", "line": 48, "hash": "7586afcfe466", "complexity": 3, "signals": [], "doc": "", "unresolved": 1, "state": "untracked", "fan_in": 1, "risk": 5, "tested": 0, "probes": [], "gaps": []}, "train:evaluate": {"kind": "function", "module": "train", "file": "train.py", "line": 58, "hash": "e7e5f3765a20", "complexity": 4, "signals": [], "doc": "", "unresolved": 13, "state": "untracked", "fan_in": 1, "risk": 6, "tested": 0, "probes": [], "gaps": []}}, "edges": [{"src": "baseline", "dst": "fts.data:load", "kind": "static"}, {"src": "baseline", "dst": "fts.data:splits", "kind": "static"}, {"src": "fts.model:Core.__init__", "dst": "fts.model:Block.__init__", "kind": "static"}, {"src": "fts.model:Surrogate.__init__", "dst": "fts.model:Core.__init__", "kind": "static"}, {"src": "fts.model:Surrogate.forward", "dst": "fts.model:parity", "kind": "static"}, {"src": "train", "dst": "fts.data:fit_scaler", "kind": "static"}, {"src": "train", "dst": "fts.data:load", "kind": "static"}, {"src": "train", "dst": "fts.data:splits", "kind": "static"}, {"src": "train", "dst": "fts.data:transform", "kind": "static"}, {"src": "train", "dst": "fts.model:Surrogate.__init__", "kind": "static"}, {"src": "train", "dst": "fts.model:parity", "kind": "static"}, {"src": "train", "dst": "train:evaluate", "kind": "static"}, {"src": "train", "dst": "train:loss_fn", "kind": "static"}], "imports": [{"src": "baseline", "dst": "fts.data"}, {"src": "fts.model", "dst": "fts.data"}, {"src": "train", "dst": "fts.data"}, {"src": "train", "dst": "fts.model"}], "summary": {"critical": 0, "green": 0, "red": 0, "probes": 0, "correct": 0, "gaps": 0}};
+const NS = "http://www.w3.org/2000/svg";
+const COLOR = {green: "var(--good)", amber: "var(--warning)", red: "var(--critical)"};
+const MARK = {green: "● owned", amber: "◐ partial", red: "○ unowned", untracked: ""};
+const RANK = {red: 0, amber: 1, green: 2, untracked: 3};
+const nodes = DATA.nodes;
+const modules = Object.keys(nodes).filter(id => nodes[id].kind === "module").sort();
+const children = {};
+for (const m of modules) children[m] = [];
+for (const id of Object.keys(nodes)) if (nodes[id].kind !== "module") children[nodes[id].module].push(id);
+for (const m of modules) children[m].sort((a, b) => nodes[a].line - nodes[b].line);
+const collapsed = new Set();
+let selected = null;
+
+function el(tag, attrs, text) {
+  const e = tag === "svg" || ["g", "path", "circle", "text", "title"].includes(tag)
+    ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function moduleState(m) {
+  return children[m].map(c => nodes[c].state).sort((a, b) => RANK[a] - RANK[b])[0] || "untracked";
+}
+function short(id) { return id.includes(":") ? id.split(":")[1] : id; }
+
+function draw() {
+  const X = {root: 16, mod: 110, fn: 400}, ROW = 26;
+  const pos = {};
+  let row = 0;
+  for (const m of modules) {
+    const kids = collapsed.has(m) ? [] : children[m];
+    const first = row;
+    if (!kids.length) row++;
+    for (const k of kids) pos[k] = {x: X.fn, y: 20 + ROW * row++};
+    pos[m] = {x: X.mod, y: 20 + ROW * (first + row - 1) / 2};
+  }
+  const height = 20 + ROW * row;
+  const rootY = modules.length ? (pos[modules[0]].y + pos[modules[modules.length - 1]].y) / 2 : 20;
+  const svg = el("svg", {width: 900, height, role: "img", "aria-label": "Mind map of modules and functions coloured by ownership state"});
+  const curve = (a, b) => `M${a.x},${a.y} C${(a.x + b.x) / 2},${a.y} ${(a.x + b.x) / 2},${b.y} ${b.x},${b.y}`;
+  for (const m of modules) {
+    svg.append(el("path", {class: "tree", d: curve({x: X.root, y: rootY}, pos[m])}));
+    if (!collapsed.has(m)) for (const k of children[m]) svg.append(el("path", {class: "tree", d: curve(pos[m], pos[k])}));
+  }
+  const visible = id => pos[id] ? id : (nodes[id] && pos[nodes[id].module] ? nodes[id].module : null);
+  if (selected) {
+    const arcs = new Map();
+    const add = (other, dir) => { const v = visible(other), s = visible(selected); if (v && s && v !== s) arcs.set(v + dir, [s, v, dir]); };
+    for (const e of DATA.edges) { if (e.src === selected) add(e.dst, "out"); if (e.dst === selected) add(e.src, "in"); }
+    for (const e of DATA.imports) { if (e.src === selected) add(e.dst, "out"); if (e.dst === selected) add(e.src, "in"); }
+    for (const [s, v, dir] of arcs.values()) {
+      const a = pos[s], b = pos[v], bulge = 30 + Math.min(60, Math.abs(a.y - b.y) * 0.25);
+      const cx = Math.min(a.x, b.x) - bulge;
+      svg.append(el("path", {class: "call " + dir, d: `M${a.x - 8},${a.y} C${cx},${a.y} ${cx},${b.y} ${b.x - 8},${b.y}`}));
+    }
+  }
+  svg.append(el("circle", {cx: X.root, cy: rootY, r: 5, fill: "var(--axis)"}));
+  const place = (id, isMod) => {
+    const n = nodes[id], state = isMod ? moduleState(id) : n.state, p = pos[id];
+    const g = el("g", {class: `node ${state}${id === selected ? " sel" : ""}`, tabindex: 0, role: "button"});
+    g.append(el("title", {}, `${id}\n${state === "untracked" ? "not gated" : MARK[state]}`));
+    g.append(el("circle", {class: "hit", cx: p.x, cy: p.y, r: 14}));
+    g.append(el("circle", {class: "dot", cx: p.x, cy: p.y, r: isMod ? 8 : 6, fill: COLOR[state] || "var(--surface)"}));
+    const label = isMod ? id + (collapsed.has(id) ? `  (+${children[id].length})` : "") : short(id);
+    const t = el("text", {x: p.x + 14, y: p.y + 4}, label);
+    if (isMod) t.setAttribute("font-weight", 600);
+    g.append(t);
+    if (!isMod && MARK[state]) g.append(el("text", {class: "mark", x: p.x + 22 + label.length * 7.2, y: p.y + 4}, MARK[state]));
+    const act = () => { if (isMod && selected === id) { collapsed.has(id) ? collapsed.delete(id) : collapsed.add(id); } selected = id; draw(); show(id); };
+    g.addEventListener("click", act);
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); act(); } });
+    svg.append(g);
+  };
+  for (const m of modules) { place(m, true); if (!collapsed.has(m)) children[m].forEach(k => place(k, false)); }
+  document.getElementById("map").replaceChildren(svg);
+  const bb = svg.getBBox(); svg.setAttribute("width", Math.max(600, bb.x + bb.width + 24));
+}
+
+function show(id) {
+  const n = nodes[id], panel = document.getElementById("panel"), out = [];
+  const h3 = t => out.push(el("h3", {}, t));
+  const go = other => { const a = el("span", {class: "link"}, other); a.addEventListener("click", () => { collapsed.delete(nodes[other].module); selected = other; draw(); show(other); }); return a; };
+  out.push(el("h2", {}, id));
+  out.push(el("p", {class: "muted"}, `${n.file}:${n.line} · ${n.kind}`));
+  if (n.doc) out.push(el("p", {}, n.doc));
+  if (n.kind === "module") {
+    out.push(el("p", {class: "muted"}, "Click the module again to collapse or expand it. Its colour is the least-owned critical function inside."));
+  } else {
+    const st = el("p"); st.append(el("span", {class: "chip"}, n.state === "untracked" ? "not gated (not tagged critical)" : MARK[n.state]));
+    out.push(st);
+    h3("Structure");
+    out.push(el("p", {}, `complexity ${n.complexity} · fan-in ${n.fan_in} · risk ${n.risk}` + (n.tested === null ? "" : ` · reached by ${n.tested} test${n.tested === 1 ? "" : "s"}`)));
+    if (n.unresolved) out.push(el("p", {class: "muted"}, `${n.unresolved} call(s) on objects could not be resolved statically.`));
+  }
+  if (n.signals.length) { const p = el("p"); n.signals.forEach(s => p.append(el("span", {class: "chip"}, s.replace("_", " ")))); out.push(p); }
+  const rel = (title, list) => { if (!list.length) return; h3(title); list.forEach(([other, kind]) => { const a = go(other); if (kind === "runtime") a.append(el("span", {class: "muted"}, "  (seen at runtime only)")); out.push(a); }); };
+  rel("Calls", DATA.edges.filter(e => e.src === id).map(e => [e.dst, e.kind]));
+  rel("Called by", DATA.edges.filter(e => e.dst === id).map(e => [e.src, e.kind]));
+  rel("Imports", DATA.imports.filter(e => e.src === id).map(e => [e.dst, ""]));
+  rel("Imported by", DATA.imports.filter(e => e.dst === id).map(e => [e.src, ""]));
+  if (n.probes && n.probes.length) {
+    h3("Probes");
+    for (const p of n.probes) {
+      const stale = p.hash !== n.hash ? " · on older code, no longer counts" : "";
+      out.push(el("p", {}, `${p.correct ? "✓ predicted correctly" : "✗ predicted wrongly"} · ${p.kind}, line ${p.line} · ${p.ts.slice(0, 10)}${stale}`));
+      out.push(el("pre", {}, p.diff));
+      out.push(el("p", {class: "muted"}, `Predicted: ${p.predicted.caught ? "caught by " + p.predicted.test : "survives"}. Actual: ${p.actual.caught ? "caught (" + (p.actual.timed_out ? "timeout" : p.actual.failed.length + " failing") + ")" : "survived"}.`));
+      if (p.why) out.push(el("p", {}, "“" + p.why + "”"));
+    }
+  }
+  if (n.gaps && n.gaps.length) { h3("Undefended"); n.gaps.forEach(g => out.push(el("p", {}, `line ${g.line}: ${g.kind === "untested" ? g.detail : g.kind + " — no test caught it"}`))); }
+  panel.replaceChildren(...out);
+}
+
+document.getElementById("title").textContent = DATA.title;
+const s = DATA.summary;
+const tiles = [
+  [`${s.green}/${s.critical}`, "critical nodes owned"],
+  [s.probes ? `${s.correct}/${s.probes}` : "–", "predictions correct"],
+  [String(s.gaps), "undefended lines found"],
+  [String(s.red), "blocking promotion"],
+];
+document.getElementById("tiles").replaceChildren(...tiles.map(([v, l]) => { const d = el("div", {class: "tile"}); d.append(el("b", {}, v), el("span", {}, l)); return d; }));
+const level = lv => { collapsed.clear(); if (lv === 0) modules.forEach(m => collapsed.add(m));
+  document.getElementById("lvl0").setAttribute("aria-pressed", lv === 0); document.getElementById("lvl1").setAttribute("aria-pressed", lv === 1); draw(); };
+document.getElementById("lvl0").addEventListener("click", () => level(0));
+document.getElementById("lvl1").addEventListener("click", () => level(1));
+draw();
+</script>
+</body>
+</html>
